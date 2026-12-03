@@ -9,29 +9,35 @@ function App() {
   const [language, setLanguage] = useState(
     () => localStorage.getItem("habit-language") || "ua",
   );
-  const [habits, setHabits] = useState([
-    {
-      id: 1,
-      nameUa: "Ранкова зарядка",
-      nameEn: "Morning exercise",
-      completed: false,
-    },
-    {
-      id: 2,
-      nameUa: "Випити 2л води",
-      nameEn: "Drink 2L water",
-      completed: false,
-    },
-    {
-      id: 3,
-      nameUa: "Читати 20 хвилин",
-      nameEn: "Read for 20 minutes",
-      completed: false,
-    },
-  ]);
+  const [habits, setHabits] = useState(() => {
+    const savedHabits = localStorage.getItem("habit-list");
+    if (savedHabits) {
+      return JSON.parse(savedHabits);
+    }
+    return [
+      {
+        id: 1,
+        nameUa: "Ранкова зарядка",
+        nameEn: "Morning exercise",
+        completed: false,
+      },
+      {
+        id: 2,
+        nameUa: "Випити 2л води",
+        nameEn: "Drink 2L water",
+        completed: false,
+      },
+      {
+        id: 3,
+        nameUa: "Читати 20 хвилин",
+        nameEn: "Read for 20 minutes",
+        completed: false,
+      },
+    ];
+  });
   useEffect(() => {
-    localStorage.setItem("habit-language", language);
-  }, [language]);
+    localStorage.setItem("habit-list", JSON.stringify(habits));
+  }, [habits]);
   function toggleHabit(id) {
     setHabits((previousHabits) =>
       previousHabits.map((habit) =>
